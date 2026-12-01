@@ -95,7 +95,9 @@
         headers: { Accept: 'application/vnd.github.raw' },
       });
       if (!blob) throw new Error('图片不存在');
-      return URL.createObjectURL(blob);
+      const ext = p.split('.').pop().toLowerCase();
+      const type = { jpg: 'image/jpeg', svg: 'image/svg+xml' }[ext] || `image/${ext}`;
+      return URL.createObjectURL(new Blob([blob], { type }));
     },
     async save(slug, content, entry) {
       const p = `posts/${slug}.md`;
